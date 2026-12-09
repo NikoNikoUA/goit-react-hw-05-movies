@@ -3,6 +3,7 @@ import { lazy } from 'react';
 import SharedLayout from './SharedLayout/SharedLayout';
 import { Layout } from './Layout/Layout.styled';
 import { ScrollTop } from './ScrollTop/ScrollTop.js'
+import { Loader } from './Loader/Loader.js'
 
 const Home = lazy(() => import('../pages/Home'));
 const Movies = lazy(() => import('../pages/Movies'));
@@ -15,17 +16,19 @@ const App = () => {
   return (
     <Layout>
       <ScrollTop />
-      <Routes>
-        <Route path="/" element={<SharedLayout />}>
-          <Route index element={<Home />} />
-          <Route path="movies" element={<Movies />} />
-          <Route path="movies/:movieId" element={<MovieDetails />}>
-            <Route path="cast" element={<Cast />} />
-            <Route path="review" element={<Review />} />
+      <Suspense fallback={<Loader />}>
+        <Routes>
+          <Route path="/" element={<SharedLayout />}>
+            <Route index element={<Home />} />
+            <Route path="movies" element={<Movies />} />
+            <Route path="movies/:movieId" element={<MovieDetails />}>
+              <Route path="cast" element={<Cast />} />
+              <Route path="review" element={<Review />} />
+            </Route>
+            <Route path="notFound" element={<NotFound />} />
           </Route>
-          <Route path="notFound" element={<NotFound />} />
-        </Route>
-      </Routes>
+        </Routes>
+      </Suspense>
     </Layout>
   );
 };
