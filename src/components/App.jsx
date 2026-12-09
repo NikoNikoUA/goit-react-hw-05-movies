@@ -1,5 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
-import { lazy } from 'react';
+import { Suspense, lazy } from 'react';
 import SharedLayout from './SharedLayout/SharedLayout';
 import { Layout } from './Layout/Layout.styled';
 import { ScrollTop } from './ScrollTop/ScrollTop.js'
