@@ -3,7 +3,7 @@ import { Suspense, lazy } from 'react';
 import SharedLayout from './SharedLayout/SharedLayout';
 import { Layout } from './Layout/Layout.styled';
 import { ScrollTop } from './ScrollTop/ScrollTop.js'
-import { Loader } from './Loader/Loader.js'
+import Loader from './Loader/Loader.js'
 
 const Home = lazy(() => import('../pages/Home'));
 const Movies = lazy(() => import('../pages/Movies'));
